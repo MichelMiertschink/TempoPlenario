@@ -1,0 +1,118 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column; /* Alinha o cabeçalho e o container */
+    justify-content: flex-start; /* Move o conteúdo para o topo */
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f4f4f9;
+    margin: 0;
+    transition: background-color 0.5s;
+}
+
+/* Estilo para o Relógio na parte superior */
+#header {
+    width: 100%;
+    text-align: right;
+    padding: 10px 30px;
+    background-color: #34495e;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: bold;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin-top: 48px;
+    transition: all 0.5s ease-in-out; /* Transição suave para o modo tela cheia */
+    width: 90%; /* Padrão */
+    /* max-width: 600px;  Padrão */
+}
+
+h1 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.timer {
+    font-size: 8rem;
+    font-weight: bold;
+    margin: 40px 0;
+    color: #2c3e50;
+    transition: font-size 0.5s, color 0.3s;
+}
+
+.controls button {
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#startStopBtn {
+    background-color: #27ae60;
+    color: white;
+}
+
+#resetBtn {
+    background-color: #e74c3c;
+    color: white;
+}
+
+/* --- Modo Tela Cheia --- */
+
+.container.fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+    background-color: #2c3e50; /* Fundo escuro para destacar o cronômetro */
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    z-index: 1000; /* Garante que fique acima de tudo */
+}
+
+/* Esconde elementos que não são o cronômetro no modo tela cheia */
+.fullscreen h1,
+.fullscreen .input-group,
+.fullscreen .controls {
+    display: none;
+}
+
+.fullscreen .timer {
+    font-size: 36vw; /* Tamanho do cronômetro proporcional à tela */
+    margin: 0;
+    color: white;
+}
+
+/* Animação para fazer a tela piscar */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+}
+
+.blinking {
+    animation: blink 0.5s step-start 2s infinite;
+    color: #e74c3c !important; /* Vermelho forte para o alerta */
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Tempo de Plenário</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="header">
+        <div id="currentClock">00:00:00</div>
+    </header>
+
+    <div class="container" id="mainContainer">
+        <h1>Controle de Tempo de Fala</h1>
+
+        <div class="input-group">
+            <label for="totalTimeInput">Tempo Total (em minutos):</label>
+            <input type="number" id="totalTimeInput" value="5" min="1">
+            <button id="setTimeBtn">Definir Tempo</button>
+        </div>
+
+        <div id="countdown" class="timer">05:00</div>
+
+        <div class="controls">
+            <button id="startStopBtn">Iniciar</button>
+            <button id="resetBtn">Zerar</button>
+        </div>
+    </div>
+
+    <audio id="sirenSound" src="siren.mp3" preload="auto"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
