@@ -47,19 +47,21 @@ function updateDisplay() {
     countdownEl.textContent = formatTime(timeLeft);
 }
 
-function playSiren() {
-    sirenSound.currentTime = 0;
+function playSiren(tempo) {
+    sirenSound.currentTime = 1;
     sirenSound.play();
     setTimeout(() => {
         if (!sirenSound.paused) {
             sirenSound.pause();
         }
-    }, 1000);
+    }, tempo);
 }
 
 function startWarning() {
     countdownEl.classList.add('blinking');
-    playSiren();
+    playSiren(1000);
+    if (minutes === 00 && seconds === 59) {
+        playSiren(1000)}
     oneMinuteWarningIssued = true;
 }
 
@@ -145,7 +147,7 @@ function toggleTimer() {
 // --- Manipuladores de Evento ---
 
 setTimeBtn.addEventListener('click', () => {
-    const minutes = parseInt(totalTimeInput.value, 10);
+    const minutes = parseFloat(totalTimeInput.value, 10);
     if (minutes > 0) {
         if (timerInterval) {
             clearInterval(timerInterval);

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Controle de Tempo de Plenário</title>
     <link rel="stylesheet" href="style.css">
+    
 </head>
 <body>
 
@@ -17,8 +18,9 @@
 
         <div class="input-group">
             <label for="totalTimeInput">Tempo Total (em minutos):</label>
-            <input type="number" id="totalTimeInput" value="5" min="1">
+            <input type="number" step="0.5"  id="totalTimeInput" value="5" min="1">
             <button id="setTimeBtn">Definir Tempo</button>
+            <button onclick="playSiren(3000)">Sinal Sonoro</button>
         </div>
 
         <div id="countdown" class="timer">05:00</div>
@@ -28,9 +30,7 @@
             <button id="resetBtn">Zerar</button>
         </div>
     </div>
-
     <audio id="sirenSound" src="siren.mp3" preload="auto"></audio>
-
     <script src="script.js"></script>
 </body>
 </html>
